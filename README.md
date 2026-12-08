@@ -177,12 +177,12 @@ bash <(curl -fsSL https://pedrocatalao.github.io/github-cool-readme/setup.sh)
 
 The command above needs [gh](https://cli.github.com) logged in. It asks before each change (`--dry-run` changes nothing), and does the steps below. Run it again any time to change which cards are shown and in what order, the style, colour, background or what's counted, or to type the about card's text again; your other settings stay as they are. Settings from before v1.5 are moved to the new layout.
 
-To turn the cards off, run it and turn every card off. They're taken out of your README, but the marked block stays, so they come back in the same place. The schedule's workflow is removed, but the cards workflow can still be started by hand. Your token, settings and the `cards` branch are kept. To bring them back, run it again and turn a card on.
+To turn the cards off, run it and turn every card off. They're taken out of your README, but the marked block stays, so they come back in the same place. The workflow loses its schedule but can still be started by hand. Your token, settings and the `cards` branch are kept. To bring them back, run it again and turn a card on.
 
 ### By hand
 
 1. Create a classic personal access token with the `repo`, `read:org` and `read:user` scopes. If an organization uses SAML SSO, authorize the token for it.
-2. In your profile repo, add it as the secret `CARDS_TOKEN`, copy [examples/profile-workflow.yml](examples/profile-workflow.yml) to `.github/workflows/cool-readme.yml` and [examples/profile-schedule.yml](examples/profile-schedule.yml), which runs it every 2 hours, to `.github/workflows/cool-readme-schedule.yml`, and optionally add a `cool-readme.yml` (see below).
+2. In your profile repo, add it as the secret `CARDS_TOKEN`, copy [examples/profile-workflow.yml](examples/profile-workflow.yml) to `.github/workflows/cool-readme.yml`, and optionally add a `cool-readme.yml` (see below).
 3. Run the workflow once (it creates the `cards` branch), then put the cards in your README, with your login for `you`:
 
 ```html

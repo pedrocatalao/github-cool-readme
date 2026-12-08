@@ -59,14 +59,11 @@ token_rejected() { # token_rejected run_id: did that run fail on the token? Its 
   done
   return 1
 }
-last_run_rejected() { # last_run_rejected: did the cards' last finished run fail on the token?
-  # Started by hand it's a run of the workflow; on the schedule, a run of the schedule's.
-  local last wf
-  last="$(for wf in "$WORKFLOW" "$SCHEDULE"; do
-    gh run list -R "$PROFILE" -w "$(basename "$wf")" -L 1 --status completed --json databaseId,conclusion,createdAt \
-      --jq '.[] | "\(.createdAt) \(.conclusion) \(.databaseId)"' 2>/dev/null || true
-  done | sort | tail -n 1)"
-  case "$last" in *" failure "*) token_rejected "${last##* }" ;; *) return 1 ;; esac
+last_run_rejected() { # last_run_rejected: did the workflow's last finished run fail on the token?
+  local id
+  id="$(gh run list -R "$PROFILE" -w "$(basename "$WORKFLOW")" -L 1 --status completed --json databaseId,conclusion \
+    --jq '.[] | select(.conclusion == "failure") | .databaseId' 2>/dev/null || true)"
+  [ -n "$id" ] && token_rejected "$id"
 }
 # A secret can't be read back, so a token that's set is only asked about when the last run failed on
 # it (it expired, was revoked or lacks a scope); otherwise the first run uses it, and asks for a new
