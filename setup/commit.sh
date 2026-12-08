@@ -42,7 +42,7 @@ commit_and_push() { # commit_and_push "message": asks first; d shows exactly wha
 # The message names what changed.
 git add -A
 parts=""
-for f in "$WORKFLOW:workflow" "$SCHEDULE:schedule" "$CONFIG:settings" "README.md:README"; do
+for f in "$WORKFLOW:workflow" "$CONFIG:settings" "README.md:README"; do
   git diff --cached --quiet -- "${f%%:*}" || parts="${parts:+$parts, }${f##*:}"
 done
 parts="$(printf '%s' "$parts" | sed 's/\(.*\), /\1 and /')"

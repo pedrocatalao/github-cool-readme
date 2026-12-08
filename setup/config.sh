@@ -4,7 +4,6 @@
 TOOL_REPO="pedrocatalao/github-cool-readme"
 REF="${COOL_README_REF:-v1}"   # the version of the action the workflow uses
 WORKFLOW=".github/workflows/cool-readme.yml"
-SCHEDULE=".github/workflows/cool-readme-schedule.yml" # runs WORKFLOW every 2 hours; none with the cards off
 CONFIG="cool-readme.yml"
 OUT="stats"        # where workflows from before the cards branch commit the cards
 BRANCH="cards"     # where the workflow publishes them now
